@@ -2,141 +2,209 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tama Mic FX</title>
 <script src="https://cdn.jsdelivr.net/npm/tone@14.7.77/build/Tone.js"></script>
 <style>
-  body { font-family: sans-serif; text-align: center; padding: 20px; background: #111; color: white; }
-  button { width: 100%; padding: 16px; font-size: 18px; border: none; border-radius: 12px; margin-top: 10px; }
-  #startBtn { background: #2ecc71; color: white; }
-  #stopBtn { background: #e74c3c; color: white; }
-  .box { background: #222; padding: 20px; border-radius: 15px; }
-  select, input { width: 100%; padding: 14px; font-size: 18px; border-radius: 10px; margin-top: 15px; }
-  .efek-btn { background: #333; color: white; padding: 12px; margin-top: 8px; }
-  .efek-btn.active { background: #3498db; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #1e293b, #050507 60%);
+    color: white; min-height: 100vh; padding: 16px; padding-bottom: 30px;
+  }
+  /* Tulisan kiri atas yang lu minta */
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #94a3b8;
+    text-transform: uppercase;
+  }
+  .brand b { color: white; }
+  .brand span { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px #22c55e; }
+
+  .card {
+    margin-top: 16px; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 24px;
+    padding: 20px; backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .top h1 { font-size: 22px; margin: 0; }
+  .top p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+  #statusDot { font-size: 12px; padding: 6px 10px; border-radius: 99px; background: #334155; }
+
+  /* Visualizer kayak mixer beneran */
+  #visual { width: 100%; height: 90px; background: #000; border-radius: 16px; margin-top: 16px; border: 1px solid #222; }
+
+  .mic-btn {
+    width: 110px; height: 110px; border-radius: 50%; border: none; margin: 20px auto 6px;
+    background: linear-gradient(180deg, #ef4444, #991b1b);
+    font-size: 42px; color: white; display: block;
+    box-shadow: 0 10px 30px rgba(239,68,68,0.4), inset 0 2px 0 rgba(255,255,255,0.4);
+  }
+  .mic-btn.on { background: linear-gradient(180deg, #22c55e, #14532d); box-shadow: 0 10px 30px rgba(34,197,94,0.4); }
+  .mic-label { text-align: center; font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
+
+  .section-title { font-size: 12px; letter-spacing: 1.2px; color: #94a3b8; margin: 18px 0 10px; text-align: left; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .efek-btn {
+    padding: 14px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+    background: #1e293b; color: white; font-size: 14px; font-weight: 600;
+  }
+  .efek-btn.active { background: #2563eb; border-color: #60a5fa; box-shadow: 0 0 0 1px #60a5fa; }
+  .efek-btn small { display: block; font-weight: 400; color: #cbd5e1; font-size: 11px; margin-top: 2px; }
+
+  input[type=range] { width: 100%; accent-color: #2563eb; }
+  .row { display: flex; gap: 10px; margin-top: 14px; }
+  .secondary { flex: 1; padding: 14px; border-radius: 14px; border: none; font-weight: 700; background: #334155; color: white; }
+  .danger { flex: 1; padding: 14px; border-radius: 14px; border: none; font-weight: 700; background: #7f1d1d; color: white; }
+  .hint { font-size: 12px; color: #94a3b8; line-height: 1.6; text-align: left; margin-top: 16px; }
 </style>
 </head>
 <body>
 
-<div class="box">
-  <h2>🎤 Tama Mic FX</h2>
-  <p id="status">Belum jalan</p>
+<div class="brand"><span></span> by <b>Tama-ID</b></div>
 
-  <label>Pilih Efek Suara:</label>
-  <div id="efekList">
-    <button class="efek-btn active" data-efek="normal">Normal</button>
-    <button class="efek-btn" data-efek="robot">🤖 Robot</button>
-    <button class="efek-btn" data-efek="cewek">👩 Cewek</button>
-    <button class="efek-btn" data-efek="cowok">👨 Cowok Berat</button>
-    <button class="efek-btn" data-efek="chipmunk">🐿️ Chipmunk</button>
-    <button class="efek-btn" data-efek="monster">👹 Monster</button>
-    <button class="efek-btn" data-efek="radio">📻 Radio / Telepon</button>
-    <button class="efek-btn" data-efek="echo">🏟️ Echo / Gaung</button>
+<div class="card">
+  <div class="top">
+    <div>
+      <h1>Tama Mic FX</h1>
+      <p>iPhone Mic → Salon Bluetooth</p>
+    </div>
+    <div id="statusDot">● OFF</div>
   </div>
 
-  <label style="display:block; margin-top:20px;">Volume</label>
+  <canvas id="visual" width="600" height="180"></canvas>
+
+  <button id="micBtn" class="mic-btn">🎤</button>
+  <div class="mic-label" id="micLabel">Tap mic untuk mulai</div>
+
+  <div class="section-title">EFEK SUARA • TAP SAAT MIC JALAN</div>
+  <div class="grid">
+    <button class="efek-btn active" data-efek="normal">Normal<small>Suara asli</small></button>
+    <button class="efek-btn" data-efek="robot">🤖 Robot<small>Metal + kasar</small></button>
+    <button class="efek-btn" data-efek="cewek">👩 Cewek<small>Pitch naik</small></button>
+    <button class="efek-btn" data-efek="cowok">👨 Cowok<small>Pitch turun</small></button>
+    <button class="efek-btn" data-efek="chipmunk">🐿️ Chipmunk<small>Super cempreng</small></button>
+    <button class="efek-btn" data-efek="monster">👹 Monster<small>Berat + garang</small></button>
+    <button class="efek-btn" data-efek="radio">📻 Radio<small>Kayak telepon</small></button>
+    <button class="efek-btn" data-efek="echo">🏟️ Echo<small>Gaung panggung</small></button>
+  </div>
+
+  <div class="section-title">VOLUME OUTPUT</div>
   <input type="range" id="volume" min="0" max="2" step="0.1" value="1">
 
-  <button id="startBtn">MULAI MIC</button>
-  <button id="stopBtn">STOP</button>
+  <div class="row">
+    <button class="secondary" id="testBtn">🔊 TES SUARA</button>
+    <button class="danger" id="stopBtn">STOP</button>
+  </div>
 
-  <p style="font-size:13px; color:#aaa; margin-top:15px;">
-    Sambungkan iPhone ke salon via Bluetooth dulu,<br>
-    buka lewat Safari, pencet MULAI MIC.
-  </p>
+  <div class="hint" id="debug">
+    <b>Cara pakai yang bener:</b><br>
+        1. Sambungkan iPhone ke salon via Bluetooth dulu<br>
+        2. Buka link ini di <b>Safari</b> (bukan Chrome)<br>
+        3. Pencet <b>TES SUARA</b> dulu, pastikan bunyi "ting" keluar di salon<br>
+        4. Baru pencet tombol mic 🎤, lalu ganti efek
+  </div>
 </div>
 
 <script>
-let mic, pitch, distortion, filter, delay, gainOut;
+let mic, pitch, distortion, filter, delay, gainOut, analyser, meter;
 let efekAktif = "normal";
+let isOn = false;
 
-const statusText = document.getElementById('status');
+const statusDot = document.getElementById('statusDot');
+const micBtn = document.getElementById('micBtn');
+const micLabel = document.getElementById('micLabel');
+const debug = document.getElementById('debug');
+const canvas = document.getElementById('visual');
+const ctx = canvas.getContext('2d');
 
-// Ganti efek
+// Gambar visualizer
+function drawVisual() {
+  requestAnimationFrame(drawVisual);
+  ctx.fillStyle = "#000"; ctx.fillRect(0,0,canvas.width, canvas.height);
+  if (!analyser) {
+    ctx.fillStyle = "#334155"; ctx.font = "28px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("Mic belum jalan", canvas.width/2, 100);
+    return;
+  }
+  const values = analyser.getValue();
+  ctx.fillStyle = "#22c55e";
+  const barW = canvas.width / values.length;
+  for (let i=0; i<values.length; i++) {
+    const h = Math.max(4, (values[i] + 80) * 2);
+    ctx.fillRect(i*barW, canvas.height - h, barW-2, h);
+  }
+}
+drawVisual();
+
+function terapkanEfek() {
+  if (!pitch) return;
+  pitch.pitch = 0; distortion.distortion = 0; distortion.wet.value = 0;
+  filter.frequency.value = 20000; filter.Q.value = 1;
+  delay.wet.value = 0; delay.feedback.value = 0.1;
+
+  if (efekAktif === "robot") { distortion.distortion = 0.9; distortion.wet.value = 0.8; filter.frequency.value = 2200; }
+  else if (efekAktif === "cewek") { pitch.pitch = 9; filter.frequency.value = 5000; }
+  else if (efekAktif === "cowok") { pitch.pitch = -7; }
+  else if (efekAktif === "chipmunk") { pitch.pitch = 16; }
+  else if (efekAktif === "monster") { pitch.pitch = -12; distortion.distortion = 0.5; distortion.wet.value = 0.5; }
+  else if (efekAktif === "radio") { filter.frequency.value = 1500; filter.Q.value = 4; distortion.distortion = 0.2; distortion.wet.value = 0.4; }
+  else if (efekAktif === "echo") { delay.wet.value = 0.55; delay.delayTime.value = 0.35; delay.feedback.value = 0.45; }
+
+  statusDot.innerText = "● ON - " + efekAktif.toUpperCase();
+  debug.innerHTML = "Efek aktif: <b>" + efekAktif + "</b> | Kalau suara gak berubah, pencet STOP lalu MULAI lagi.";
+}
+
 document.querySelectorAll('.efek-btn').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('.efek-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     efekAktif = btn.dataset.efek;
-    terapkanEfek();
+    if (isOn) terapkanEfek();
+    else debug.innerHTML = "Efek <b>" + efekAktif + "</b> dipilih. Sekarang pencet tombol mic 🎤 dulu.";
   };
 });
 
-function terapkanEfek() {
-  if (!pitch) return;
+// Tombol tes - ini kunci biar iPhone buka audio-nya
+document.getElementById('testBtn').onclick = async () => {
+  await Tone.start();
+  const synth = new Tone.Synth().toDestination();
+  synth.triggerAttackRelease("C5", "0.2");
+  setTimeout(() => synth.triggerAttackRelease("E5", "0.2"), 250);
+  debug.innerHTML = "Kalau bunyi TING keluar di salon = Bluetooth sudah benar.<br>Kalau gak bunyi, cek volume salon & Bluetooth iPhone.";
+};
 
-  // Reset semua dulu
-  pitch.pitch = 0;
-  distortion.distortion = 0;
-  distortion.wet.value = 0;
-  filter.frequency.value = 20000;
-  filter.Q.value = 1;
-  delay.wet.value = 0;
-  delay.delayTime.value = 0.3;
-
-  if (efekAktif === "robot") {
-    pitch.pitch = 0;
-    distortion.distortion = 0.8;
-    distortion.wet.value = 0.7;
-    filter.frequency.value = 2500;
-  }
-  else if (efekAktif === "cewek") {
-    pitch.pitch = 10; // naik 10 semitone
-    filter.frequency.value = 4000;
-  }
-  else if (efekAktif === "cowok") {
-    pitch.pitch = -7; // turun 7 semitone
-  }
-  else if (efekAktif === "chipmunk") {
-    pitch.pitch = 16;
-  }
-  else if (efekAktif === "monster") {
-    pitch.pitch = -12;
-    distortion.distortion = 0.4;
-    distortion.wet.value = 0.4;
-  }
-  else if (efekAktif === "radio") {
-    filter.frequency.value = 1800;
-    filter.Q.value = 5;
-    distortion.distortion = 0.2;
-    distortion.wet.value = 0.3;
-  }
-  else if (efekAktif === "echo") {
-    delay.wet.value = 0.5;
-    delay.delayTime.value = 0.35;
-    delay.feedback.value = 0.4;
-  }
-}
-
-document.getElementById('startBtn').onclick = async () => {
+micBtn.onclick = async () => {
+  if (isOn) return;
   try {
     await Tone.start();
-
     mic = new Tone.UserMedia();
     await mic.open();
 
     pitch = new Tone.PitchShift(0);
     distortion = new Tone.Distortion(0);
     filter = new Tone.Filter(20000, "lowpass");
-    delay = new Tone.FeedbackDelay("0.35", 0.4);
+    delay = new Tone.FeedbackDelay("0.35", 0.1);
     delay.wet.value = 0;
     gainOut = new Tone.Gain(1);
+    analyser = new Tone.Analyser("fft", 64);
 
-    // Rantai: Mic -> Pitch -> Distorsi -> Filter -> Echo -> Volume -> Speaker
     mic.connect(pitch);
     pitch.connect(distortion);
     distortion.connect(filter);
     filter.connect(delay);
     delay.connect(gainOut);
-    gainOut.toDestination();
+    gainOut.connect(analyser);
+    analyser.toDestination();
 
     terapkanEfek();
-
-    statusText.innerText = "MIC JALAN - Efek: " + efekAktif.toUpperCase();
-    statusText.style.color = "#2ecc71";
-
-  } catch (err) {
-    alert("Mic gagal: " + err.message + "\nPastikan buka lewat Safari + izin mic diizinkan");
+    isOn = true;
+    micBtn.classList.add('on');
+    micLabel.innerText = "MIC JALAN - Ngomong sekarang";
+    statusDot.style.background = "#14532d";
+  } catch (e) {
+    alert("Gagal: " + e.message + "\nPastikan: 1. Buka di Safari 2. Izin Mic diizinkan 3. HTTPS / GitHub Pages");
   }
 };
 
@@ -146,10 +214,13 @@ document.getElementById('volume').oninput = (e) => {
 
 document.getElementById('stopBtn').onclick = () => {
   if (mic) mic.close();
-  statusText.innerText = "Berhenti";
-  statusText.style.color = "white";
+  isOn = false;
+  micBtn.classList.remove('on');
+  micLabel.innerText = "Tap mic untuk mulai";
+  statusDot.innerText = "● OFF";
+  statusDot.style.background = "#334155";
+  analyser = null;
 };
 </script>
-
 </body>
 </html>
