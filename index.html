@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Tama Mic FX - microphone sound effects by Tama-ID">
+<title>Tama Mic FX | Tama-ID</title>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<style>
+:root{--blue:#1677ff;--blue2:#62b0ff;--bg:#050914;--panel:#101a2c;--white:#f8fafc;--muted:#91a4c0;--line:rgba(125,170,255,.18)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;padding:18px 15px 35px;background:radial-gradient(ellipse at 50% -10%,#153d78 0%,transparent 48%),linear-gradient(160deg,#080f20,#03060d 75%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+button{font:inherit;cursor:pointer}
+.container{width:100%;max-width:520px;margin:auto}
+.brand{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:2px;margin:5px 4px 20px}
+.brand b{color:white}.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--blue2);box-shadow:0 0 13px var(--blue)}
+.card{background:linear-gradient(145deg,rgba(22,42,75,.88),rgba(9,15,27,.97));border:1px solid var(--line);border-radius:25px;padding:21px;box-shadow:0 25px 65px #0008;backdrop-filter:blur(20px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.top h1{font-size:25px;margin:0;letter-spacing:-.7px}.top p{color:var(--muted);margin:5px 0 0;font-size:12px}
+.status{background:#202b3e;border:1px solid var(--line);border-radius:30px;padding:8px 11px;font-size:10px;font-weight:800;white-space:nowrap}#statusDot{color:#94a3b8}
+#visual{display:block;width:100%;height:115px;background:#030711;border:1px solid #468cff38;border-radius:17px;margin-top:22px}
+.mic-area{text-align:center;padding:17px 0 4px}.mic-btn{width:112px;height:112px;border-radius:50%;border:3px solid #ffffff2b;background:linear-gradient(145deg,#268aff,#0750c4);color:white;font-size:43px;box-shadow:0 0 35px #1677ff59,inset 0 2px 8px #ffffff4d;transition:.2s}.mic-btn:active{transform:scale(.94)}.mic-btn.on{background:linear-gradient(145deg,#55aaff,#0750c4);box-shadow:0 0 0 9px #1677ff1f,0 0 40px #1677ff99}.mic-btn:disabled{opacity:.6}
+.mic-label{color:var(--muted);font-size:12px;margin-top:14px}.section-title{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#a9c9f5;margin:23px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.efek-btn{min-height:66px;text-align:left;padding:12px;border-radius:15px;border:1px solid var(--line);background:#121f34;color:white;font-size:14px;font-weight:750}.efek-btn small{display:block;color:#91a4c0;font-size:10px;font-weight:400;margin-top:5px}.efek-btn.active{background:linear-gradient(135deg,#176be0,#10439c);border-color:#62adff;box-shadow:0 0 15px #1677ff33}
+.control{padding:15px;background:#0309148c;border:1px solid var(--line);border-radius:16px;margin-top:12px}.control-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700}.control-head span:last-child{color:var(--blue2)}
+input[type=range]{width:100%;accent-color:var(--blue2);margin:15px 0 3px}
+.row{display:flex;gap:10px;margin-top:17px}.action{flex:1;min-height:49px;border-radius:14px;border:1px solid var(--line);font-size:12px;font-weight:800;color:white}.test{background:linear-gradient(135deg,#176be0,#10439c)}.stop{background:#192438}.action:active{transform:scale(.97)}
+.eq-presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.preset-btn{border:1px solid var(--line);background:#101d31;color:#cfe3ff;border-radius:10px;padding:9px 11px;font-size:10px;font-weight:800}.preset-btn.active{background:#176be0;border-color:#62adff;color:#fff}.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.eq-band{padding:12px 10px;background:#0309148c;border:1px solid var(--line);border-radius:14px}.eq-band .control-head{font-size:11px}.eq-band input{margin:12px 0 2px}.eq-scale{display:flex;justify-content:space-between;color:#7185a2;font-size:9px}.hint{background:#1677ff12;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:19px;font-size:11px;line-height:1.8;color:#a8bad3}.hint b{color:white}.footer{text-align:center;color:#52647e;font-size:10px;letter-spacing:1px;margin-top:20px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+@media(max-width:360px){.card{padding:16px}.top h1{font-size:22px}.efek-btn{padding:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brand"><span class="brand-dot"></span> TAMA AUDIO SYSTEM <b>• TAMA-ID</b></div>
+  <main class="card">
+    <div class="top">
+      <div><h1>Tama Mic FX</h1><p>Microphone Sound Effects Processor</p></div>
+      <div class="status"><span id="statusDot">● OFF</span></div>
+    </div>
+    <canvas id="visual" aria-label="Audio visualizer"></canvas>
+    <div class="mic-area">
+      <button id="micBtn" class="mic-btn" type="button" aria-label="Mulai atau hentikan mikrofon">🎤</button>
+      <div class="mic-label" id="micLabel">Tekan untuk mengaktifkan mikrofon</div>
+    </div>
+
+    <div class="section-title">AUDIO EFFECTS</div>
+    <div class="grid">
+      <button class="efek-btn active" data-efek="normal" type="button">🎙️ Normal<small>Suara natural</small></button>
+      <button class="efek-btn" data-efek="robot" type="button">🤖 Robot<small>Digital metallic</small></button>
+      <button class="efek-btn" data-efek="cewek" type="button">👩 Higher Voice<small>Pitch lebih tinggi</small></button>
+      <button class="efek-btn" data-efek="cowok" type="button">👨 Lower Voice<small>Pitch lebih rendah</small></button>
+      <button class="efek-btn" data-efek="chipmunk" type="button">🐿️ Chipmunk<small>Pitch sangat tinggi</small></button>
+      <button class="efek-btn" data-efek="monster" type="button">👹 Monster<small>Deep dan gritty</small></button>
+      <button class="efek-btn" data-efek="radio" type="button">📻 Radio<small>Karakter radio</small></button>
+      <button class="efek-btn" data-efek="echo" type="button">🏟️ Echo<small>Gaung panggung</small></button>
+    </div>
+
+    <div class="section-title">SOUND CONTROL</div>
+    <div class="control">
+      <div class="control-head"><span>🔊 Output Volume</span><span id="volumeValue">50%</span></div>
+      <input type="range" id="volume" min="0" max="0.9" step="0.01" value="0.5">
+    </div>
+    <div class="control">
+      <div class="control-head"><span>🎚️ Mic Sensitivity</span><span id="sensitivityValue">100%</span></div>
+      <input type="range" id="sensitivity" min="0.5" max="2" step="0.05" value="1">
+    </div>
+    <div class="section-title">5-BAND EQUALIZER</div>
+    <div class="control">
+      <div class="control-head"><span>🎛️ EQ PRESET</span><span id="eqPresetName">Flat</span></div>
+      <div class="eq-presets">
+        <button class="preset-btn active" data-preset="flat" type="button">FLAT</button>
+        <button class="preset-btn" data-preset="bass" type="button">BASS BOOST</button>
+        <button class="preset-btn" data-preset="vocal" type="button">VOCAL CLEAR</button>
+        <button class="preset-btn" data-preset="studio" type="button">STUDIO</button>
+        <button class="preset-btn" data-preset="live" type="button">LIVE</button>
+      </div>
+    </div>
+    <div class="eq-grid" id="eqControls">
+      <div class="eq-band"><div class="control-head"><span>SUB / BASS</span><span id="eq60Value">0 dB</span></div><input id="eq60" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>60 Hz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>LOW MID</span><span id="eq250Value">0 dB</span></div><input id="eq250" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>250 Hz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>MID</span><span id="eq1kValue">0 dB</span></div><input id="eq1k" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>1 kHz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>HIGH MID</span><span id="eq4kValue">0 dB</span></div><input id="eq4k" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>4 kHz</span><span>+12 dB</span></div></div>
+      <div class="eq-band" style="grid-column:1/-1"><div class="control-head"><span>TREBLE / AIR</span><span id="eq12kValue">0 dB</span></div><input id="eq12k" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>12 kHz</span><span>+12 dB</span></div></div>
+    </div>
+
+    <div class="row">
+      <button class="action test" id="testBtn" type="button">🔊 TES SUARA</button>
+      <button class="action stop" id="stopBtn" type="button">■ STOP</button>
+    </div>
+    <div class="hint" id="debug" role="status" aria-live="polite">
+      <b>CARA PENGGUNAAN</b><br>
+      1. Buka halaman melalui HTTPS di Safari.<br>
+      2. Sambungkan speaker Bluetooth terlebih dahulu.<br>
+      3. Tekan TES SUARA untuk mengecek output.<br>
+      4. Tekan tombol mikrofon dan izinkan akses mic.<br>
+      5. Pilih efek suara dan atur 5-band EQ sesuai kebutuhan.<br><br>
+      <b>Catatan:</b> Mulai dengan volume rendah. Jauhkan mikrofon dari speaker untuk mengurangi feedback.
+    </div>
+  </main>
+  <div class="footer">TAMA MIC FX • PROFESSIONAL AUDIO EXPERIENCE</div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas = $("visual");
+const ctx = canvas.getContext("2d");
+const micBtn = $("micBtn");
+const micLabel = $("micLabel");
+const statusDot = $("statusDot");
+const debug = $("debug");
+
+let mic = null;
+let inputGain = null;
+let pitch = null;
+let distortion = null;
+let filter = null;
+let eqBands = [];
+let delay = null;
+let compressor = null;
+let outputGain = null;
+let limiter = null;
+let analyser = null;
+let isOn = false;
+let selectedEffect = "normal";
+let animationId = 0;
+let testSynth = null;
+let testTimer = null;
+let mediaStream = null;
+
+function showMessage(html) { debug.innerHTML = html; }
+function setStatus(text, active = false) {
+  statusDot.textContent = "● " + text;
+  statusDot.style.color = active ? "#62b0ff" : "#94a3b8";
+}
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.round(rect.width * dpr));
+  canvas.height = Math.max(1, Math.round(rect.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function drawVisual() {
+  cancelAnimationFrame(animationId);
+  const render = () => {
+    animationId = requestAnimationFrame(render);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#030711";
+    ctx.fillRect(0, 0, w, h);
+
+    if (!isOn || !analyser) {
+      ctx.fillStyle = "#60738f";
+      ctx.font = "12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("MICROPHONE STANDBY", w / 2, h / 2 + 4);
+      return;
+    }
+    const values = analyser.getValue();
+    const gap = 3;
+    const barWidth = Math.max(1, (w - gap * values.length) / values.length);
+    values.forEach((db, i) => {
+      const level = Math.max(0, Math.min(1, (db + 90) / 85));
+      const barHeight = Math.max(3, level * (h - 14));
+      const gradient = ctx.createLinearGradient(0, h - barHeight, 0, h);
+      gradient.addColorStop(0, "#8bc5ff");
+      gradient.addColorStop(.55, "#268aff");
+      gradient.addColorStop(1, "#07449e");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(i * (barWidth + gap), h - barHeight, barWidth, barHeight);
+    });
+  };
+  render();
+}
+drawVisual();
+
+function createAudioGraph() {
+  mic = new Tone.UserMedia();
+  inputGain = new Tone.Gain(Number($("sensitivity").value));
+  pitch = new Tone.PitchShift(0);
+  distortion = new Tone.Distortion({distortion: 0, oversample: "4x", wet: 0});
+  filter = new Tone.Filter({frequency: 18000, type: "lowpass", rolloff: -12, Q: 0.7});
+  eqBands = [
+    new Tone.Filter({frequency: 60, type: "lowshelf", gain: Number($("eq60").value), Q: 0.7}),
+    new Tone.Filter({frequency: 250, type: "peaking", gain: Number($("eq250").value), Q: 1}),
+    new Tone.Filter({frequency: 1000, type: "peaking", gain: Number($("eq1k").value), Q: 1}),
+    new Tone.Filter({frequency: 4000, type: "peaking", gain: Number($("eq4k").value), Q: 1}),
+    new Tone.Filter({frequency: 12000, type: "highshelf", gain: Number($("eq12k").value), Q: 0.7})
+  ];
+  delay = new Tone.FeedbackDelay({delayTime: 0.28, feedback: 0.2, wet: 0});
+  compressor = new Tone.Compressor({threshold: -22, ratio: 3, attack: 0.01, release: 0.18, knee: 10});
+  outputGain = new Tone.Gain(Number($("volume").value));
+  limiter = new Tone.Limiter(-3);
+  analyser = new Tone.Analyser("fft", 64);
+
+  mic.connect(inputGain);
+  inputGain.connect(pitch);
+  pitch.connect(distortion);
+  distortion.connect(filter);
+  filter.connect(eqBands[0]);
+  for (let i = 0; i < eqBands.length - 1; i++) eqBands[i].connect(eqBands[i + 1]);
+  eqBands[eqBands.length - 1].connect(delay);
+  delay.connect(compressor);
+  compressor.connect(outputGain);
+  outputGain.connect(limiter);
+  limiter.connect(analyser);
+  limiter.toDestination();
+}
+
+function applyEffect() {
+  if (!isOn || !pitch) return;
+
+  pitch.pitch = 0;
+  distortion.distortion = 0;
+  distortion.wet.value = 0;
+  filter.frequency.rampTo(18000, 0.08);
+  filter.Q.value = 0.7;
+  delay.wet.value = 0;
+  delay.feedback.value = 0.2;
+  delay.delayTime.value = 0.28;
+
+  switch (selectedEffect) {
+    case "robot":
+      pitch.pitch = -1;
+      distortion.distortion = 0.55;
+      distortion.wet.value = 0.42;
+      filter.frequency.rampTo(3200, 0.08);
+      filter.Q.value = 1.4;
+      break;
+    case "cewek":
+      pitch.pitch = 4;
+      filter.frequency.rampTo(8500, 0.08);
+      break;
+    case "cowok":
+      pitch.pitch = -4;
+      filter.frequency.rampTo(11000, 0.08);
+      break;
+    case "chipmunk":
+      pitch.pitch = 9;
+      filter.frequency.rampTo(10000, 0.08);
+      break;
+    case "monster":
+      pitch.pitch = -7;
+      distortion.distortion = 0.28;
+      distortion.wet.value = 0.28;
+      filter.frequency.rampTo(4500, 0.08);
+      break;
+    case "radio":
+      filter.frequency.rampTo(2800, 0.08);
+      filter.Q.value = 1.3;
+      distortion.distortion = 0.15;
+      distortion.wet.value = 0.18;
+      break;
+    case "echo":
+      delay.wet.value = 0.3;
+      delay.delayTime.value = 0.32;
+      delay.feedback.value = 0.3;
+      break;
+  }
+  setStatus("LIVE • " + selectedEffect.toUpperCase(), true);
+  showMessage("<b>EFEK AKTIF: " + selectedEffect.toUpperCase() + "</b><br>Efek diterapkan ke jalur audio mikrofon.");
+}
+
+document.querySelectorAll(".efek-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".efek-btn").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    selectedEffect = button.dataset.efek;
+    if (isOn) applyEffect();
+    else showMessage("<b>" + selectedEffect.toUpperCase() + "</b> dipilih. Aktifkan mikrofon untuk menggunakannya.");
+  });
+});
+
+$("testBtn").addEventListener("click", async () => {
+  try {
+    await Tone.start();
+    if (testTimer) clearTimeout(testTimer);
+    if (testSynth) { testSynth.dispose(); testSynth = null; }
+
+    testSynth = new Tone.Synth({
+      oscillator: {type: "sine"},
+      envelope: {attack: 0.015, decay: 0.12, sustain: 0.12, release: 0.2}
+    }).toDestination();
+    testSynth.volume.value = -15;
+    testSynth.triggerAttackRelease("C5", "8n");
+    testSynth.triggerAttackRelease("E5", "8n", "+0.25");
+    testSynth.triggerAttackRelease("G5", "8n", "+0.5");
+
+    showMessage("<b>TES SUARA DIJALANKAN</b><br>Periksa output speaker dan volume perangkat.");
+    testTimer = setTimeout(() => {
+      if (testSynth) { testSynth.dispose(); testSynth = null; }
+      testTimer = null;
+    }, 1800);
+  } catch (error) {
+    showMessage("<b>TES SUARA GAGAL:</b> " + String(error.message || error));
+  }
+});
+
+async function stopMic(show = true) {
+  isOn = false;
+  micBtn.classList.remove("on");
+  micBtn.textContent = "🎤";
+  micLabel.textContent = "Tekan untuk mengaktifkan mikrofon";
+  setStatus("OFF");
+
+  const oldMic = mic;
+  mic = null;
+  if (oldMic) {
+    try { await oldMic.close(); } catch (_) {}
+    try { oldMic.dispose(); } catch (_) {}
+  }
+
+  if (mediaStream) {
+    mediaStream.getTracks().forEach(track => track.stop());
+    mediaStream = null;
+  }
+
+  [...eqBands, inputGain, pitch, distortion, filter, delay, compressor, outputGain, limiter, analyser].forEach(node => {
+    if (node) { try { node.dispose(); } catch (_) {} }
+  });
+
+  eqBands = [];
+  inputGain = pitch = distortion = filter = delay = compressor = outputGain = limiter = analyser = null;
+
+  if (show) showMessage("<b>MIKROFON OFF</b><br>Jalur audio sudah dihentikan dan dibersihkan.");
+}
+
+async function startMic() {
+  if (isOn) return;
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    showMessage("<b>HTTPS DIPERLUKAN</b><br>Buka website melalui HTTPS di Safari agar izin mikrofon tersedia.");
+    return;
+  }
+
+  micBtn.disabled = true;
+  micLabel.textContent = "Mengaktifkan mikrofon...";
+  try {
+    await Tone.start();
+    createAudioGraph();
+    await mic.open();
+    isOn = true;
+    applyEffect();
+    micBtn.classList.add("on");
+    micBtn.textContent = "🎙️";
+    micLabel.textContent = "MIC AKTIF • Silakan berbicara";
+    showMessage("<b>MIKROFON AKTIF</b><br>Audio diproses dan diarahkan ke output perangkat.");
+  } catch (error) {
+    await stopMic(false);
+    micLabel.textContent = "Gagal mengaktifkan mikrofon";
+    setStatus("ERROR");
+    showMessage("<b>GAGAL MENGAKTIFKAN MIC</b><br>" + String(error.message || error) + "<br>Periksa izin mikrofon dan buka melalui HTTPS.");
+  } finally {
+    micBtn.disabled = false;
+  }
+}
+
+
+const eqDefinitions = [
+  {id: "eq60", valueId: "eq60Value", index: 0},
+  {id: "eq250", valueId: "eq250Value", index: 1},
+  {id: "eq1k", valueId: "eq1kValue", index: 2},
+  {id: "eq4k", valueId: "eq4kValue", index: 3},
+  {id: "eq12k", valueId: "eq12kValue", index: 4}
+];
+
+const eqPresets = {
+  flat:   {name: "Flat", values: [0, 0, 0, 0, 0]},
+  bass:   {name: "Bass Boost", values: [6, 4, 0, -1, 1]},
+  vocal:  {name: "Vocal Clear", values: [-2, -1, 3, 4, 2]},
+  studio: {name: "Studio", values: [2, 1, -1, 2, 3]},
+  live:   {name: "Live", values: [3, 1, 2, 3, 1]}
+};
+
+function setEqValues(values, presetKey = null) {
+  eqDefinitions.forEach((band, i) => {
+    const slider = $(band.id);
+    const value = Math.max(-12, Math.min(12, Number(values[i]) || 0));
+    slider.value = String(value);
+    $(band.valueId).textContent = (value > 0 ? "+" : "") + value + " dB";
+    if (eqBands[band.index]) eqBands[band.index].gain.rampTo(value, 0.08);
+  });
+
+  document.querySelectorAll(".preset-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.preset === presetKey);
+  });
+
+  const preset = presetKey ? eqPresets[presetKey] : null;
+  $("eqPresetName").textContent = preset ? preset.name : "Custom";
+}
+
+eqDefinitions.forEach((band, i) => {
+  $(band.id).addEventListener("input", event => {
+    const value = Number(event.target.value);
+    $(band.valueId).textContent = (value > 0 ? "+" : "") + value + " dB";
+    if (eqBands[band.index]) eqBands[band.index].gain.rampTo(value, 0.08);
+    document.querySelectorAll(".preset-btn").forEach(button => button.classList.remove("active"));
+    $("eqPresetName").textContent = "Custom";
+  });
+});
+
+document.querySelectorAll(".preset-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.preset;
+    setEqValues(eqPresets[key].values, key);
+    showMessage("<b>EQ " + eqPresets[key].name.toUpperCase() + "</b><br>Pengaturan equalizer 5-band diterapkan.");
+  });
+});
+
+micBtn.addEventListener("click", () => {
+  if (isOn) stopMic();
+  else startMic();
+});
+
+$("stopBtn").addEventListener("click", () => stopMic());
+
+$("volume").addEventListener("input", event => {
+  const value = Number(event.target.value);
+  $("volumeValue").textContent = Math.round(value * 100) + "%";
+  if (outputGain) outputGain.gain.rampTo(value, 0.06);
+});
+
+$("sensitivity").addEventListener("input", event => {
+  const value = Number(event.target.value);
+  $("sensitivityValue").textContent = Math.round(value * 100) + "%";
+  if (inputGain) inputGain.gain.rampTo(value, 0.06);
+});
+
+window.addEventListener("pagehide", () => {
+  if (mic) { try { mic.close(); } catch (_) {} }
+  if (mediaStream) mediaStream.getTracks().forEach(track => track.stop());
+  [...eqBands, inputGain, pitch, distortion, filter, delay, compressor, outputGain, limiter, analyser].forEach(node => {
+    if (node) { try { node.dispose(); } catch (_) {} }
+  });
+  if (testSynth) { try { testSynth.dispose(); } catch (_) {} }
+});
+</script>
+</body>
+</html>
