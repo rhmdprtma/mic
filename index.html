@@ -2,350 +2,303 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d19">
-<title>Tama Mic FX V4.0 | Tama-ID</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Tama Mic FX - Professional Real-Time Voice Effects by Tama-ID">
+<title>Tama Mic FX V5.0 | Tama-ID</title>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#eaf2ff;font-family:Arial,sans-serif}
-main{max-width:760px;margin:auto;padding:22px 16px 45px}
-header{text-align:center;padding:24px 8px}
-.logo{font-size:30px;font-weight:900;color:#48e5bd}
-.sub{color:#91a2bd;font-size:13px;margin-top:8px}
-.panel{background:#111b2c;border:1px solid #263650;border-radius:17px;padding:17px;margin:14px 0}
-h2{font-size:16px;margin:0 0 15px}
-.status{display:flex;align-items:center;gap:9px;color:#aabbd2;font-size:13px}
-.dot{width:9px;height:9px;border-radius:50%;background:#64748b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#04070f;--panel:rgba(16,26,44,.85);--line:rgba(125,170,255,.16);--blue:#1677ff;--cyan:#35e7ae;--muted:#8fa3c0;--text:#eef4ff}
+body{margin:0;min-height:100vh;background:radial-gradient(600px 300px at 50% -10%,#173a6e 0%,transparent 60%),radial-gradient(500px 300px at 90% 10%,#0a3a2e 0%,transparent 50%),linear-gradient(180deg,#060b18,#03060d);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Segoe UI,Arial,sans-serif;padding:16px 14px 40px}
+.container{max-width:720px;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 16px}
+.logo-wrap{display:flex;align-items:center;gap:11px}
+.logo-badge{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1677ff,#35e7ae);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px rgba(22,119,255,.45)}
+.logo-text b{display:block;font-size:19px;letter-spacing:.5px;line-height:1}
+.logo-text span{font-size:10px;letter-spacing:2.5px;color:var(--cyan);font-weight:800}
+.live-pill{display:flex;align-items:center;gap:7px;background:#0f1c30;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#64748b}
 .dot.on{background:#35e7ae;box-shadow:0 0 12px #35e7ae}
-button,select{background:#1b2940;color:white;border:1px solid #344966;border-radius:11px;padding:13px;font-size:14px}
-button{cursor:pointer}
-button:disabled{opacity:.45}
-.primary{background:#08a982;border:0;color:#041a17;font-weight:800}
-.danger{background:#a9364a;border:0}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
-.effects{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.effect{min-height:65px}
-.effect.active{border-color:#39e5ba;background:#103c39;color:#6fffd6}
-.effect small{display:block;color:#9eb2ca;margin-top:5px}
-label{display:block;font-size:13px;color:#b7c7dc;margin:15px 0 8px}
-input[type=range]{width:100%;accent-color:#39e5ba}
-canvas{width:100%;height:120px;background:#091321;border-radius:12px}
-.note{font-size:12px;color:#91a2bd;line-height:1.6}
-footer{text-align:center;color:#64748b;font-size:12px;margin-top:25px}
-@media(min-width:600px){.effects{grid-template-columns:repeat(4,1fr)}}
+.hero{background:linear-gradient(145deg,rgba(22,42,75,.9),rgba(9,15,27,.95));border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,#1677ff55,transparent 70%);border-radius:50%}
+.hero h1{margin:0;font-size:28px;letter-spacing:-.5px}
+.hero h1 i{color:var(--cyan);font-style:normal}
+.hero p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+canvas#visual{width:100%;height:118px;background:#030711;border:1px solid rgba(70,140,255,.22);border-radius:16px;margin-top:18px;display:block}
+.mic-zone{text-align:center;padding:20px 0 6px}
+.mic-btn{width:118px;height:118px;border-radius:50%;border:3px solid rgba(255,255,255,.15);background:linear-gradient(145deg,#2a8cff,#0750c4);color:#fff;font-size:46px;cursor:pointer;box-shadow:0 0 35px rgba(22,119,255,.35),inset 0 2px 10px rgba(255,255,255,.3);transition:.2s}
+.mic-btn:active{transform:scale(.94)}
+.mic-btn.on{background:linear-gradient(145deg,#3ee6b0,#0a7a5a);box-shadow:0 0 0 10px rgba(53,231,174,.12),0 0 45px rgba(53,231,174,.45)}
+.mic-btn:disabled{opacity:.6}
+.mic-label{font-size:12px;color:var(--muted);margin-top:13px}
+.bt-btn{width:100%;margin-top:16px;padding:13px;border-radius:14px;border:1px solid #62adff;background:rgba(22,119,255,.14);color:#cfe3ff;font-weight:800;font-size:12px;cursor:pointer}
+.bt-btn.active{background:#a3e635;color:#111;border-color:#a3e635}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;backdrop-filter:blur(12px)}
+.card h2{font-size:13px;letter-spacing:1.5px;color:#a9c9f5;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.efek-btn{min-height:70px;text-align:left;padding:13px 14px;border-radius:15px;border:1px solid var(--line);background:#121f34;color:#fff;font-size:14px;font-weight:750;cursor:pointer;transition:.15s}
+.efek-btn small{display:block;color:#91a4c0;font-size:11px;font-weight:400;margin-top:5px;line-height:1.4}
+.efek-btn.active{background:linear-gradient(135deg,#176be0,#0a7a5a);border-color:#35e7ae;box-shadow:0 0 18px rgba(53,231,174,.25)}
+.control{padding:14px;background:rgba(3,9,20,.55);border:1px solid var(--line);border-radius:14px;margin-top:11px}
+.control-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.control-head span:last-child{color:var(--cyan)}
+input[type=range]{width:100%;accent-color:#35e7ae;margin:13px 0 2px}
+.preset-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.preset-btn{border:1px solid var(--line);background:#101d31;color:#cfe3ff;border-radius:10px;padding:9px 11px;font-size:10px;font-weight:800;cursor:pointer}
+.preset-btn.active{background:#0a7a5a;border-color:#35e7ae;color:#fff}
+.eq-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.eq-band{padding:12px 10px;background:rgba(3,9,20,.55);border:1px solid var(--line);border-radius:14px}
+.eq-scale{display:flex;justify-content:space-between;color:#7185a2;font-size:9px}
+.row{display:flex;gap:10px;margin-top:16px}
+.action{flex:1;min-height:50px;border-radius:14px;border:1px solid var(--line);font-size:12px;font-weight:800;color:#fff;cursor:pointer}
+.test{background:linear-gradient(135deg,#176be0,#0a7a5a)}
+.stop{background:#192438}
+.hint{background:rgba(22,119,255,.07);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;font-size:11px;line-height:1.8;color:#a8bad3}
+.hint b{color:#fff}
+.footer{text-align:center;color:#52647e;font-size:10px;letter-spacing:1.5px;margin-top:22px}
+.footer b{color:#35e7ae}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<div class="logo">TAMA MIC FX</div>
-<div class="sub">REAL-TIME VOICE EFFECTS · V4.0 · BY TAMA-ID</div>
-</header>
+<div class="container">
+  <div class="topbar">
+    <div class="logo-wrap">
+      <div class="logo-badge">🎙️</div>
+      <div class="logo-text"><b>TAMA MIC FX</b><span>TAMA-ID • PRO AUDIO</span></div>
+    </div>
+    <div class="live-pill"><span class="dot" id="dot"></span><span id="statusDot">OFF</span></div>
+  </div>
 
-<section class="panel">
-<div class="status"><span class="dot" id="dot"></span><span id="status">Mikrofon belum aktif</span></div>
-<div class="controls">
-<button class="primary" id="start">AKTIFKAN MIC</button>
-<button class="danger" id="stop" disabled>MATIKAN MIC</button>
+  <div class="hero">
+    <h1>Suara Lu, <i>Level Pro.</i></h1>
+    <p>Real-time voice effects untuk live, konten & manggung. Anti-feedback untuk Android + Speaker Bluetooth. By <b style="color:#fff">Tama-ID</b></p>
+    <canvas id="visual"></canvas>
+    <div class="mic-zone">
+      <button id="micBtn" class="mic-btn" type="button">🎤</button>
+      <div class="mic-label" id="micLabel">Tekan untuk mengaktifkan mikrofon</div>
+    </div>
+    <button id="btBtn" class="bt-btn" type="button">📶 MODE BLUETOOTH: OFF — Klik untuk Android + Speaker Bluetooth</button>
+  </div>
+
+  <div class="card">
+    <h2>🎛️ PILIH EFEK SUARA</h2>
+    <div class="grid">
+      <button class="efek-btn active" data-efek="normal" type="button">🎙️ Normal<small>Suara asli</small></button>
+      <button class="efek-btn" data-efek="cewek" type="button">👩 Cewek<small>Pitch tinggi + lembut</small></button>
+      <button class="efek-btn" data-efek="cowok" type="button">👨 Cowok<small>Pitch rendah + tebal</small></button>
+      <button class="efek-btn" data-efek="robot" type="button">🤖 Robot<small>Digital metallic</small></button>
+      <button class="efek-btn" data-efek="chipmunk" type="button">🐿️ Chipmunk<small>Pitch sangat tinggi</small></button>
+      <button class="efek-btn" data-efek="monster" type="button">👹 Monster<small>Deep & gritty</small></button>
+      <button class="efek-btn" data-efek="radio" type="button">📻 Radio<small>Filter komunikasi</small></button>
+      <button class="efek-btn" data-efek="echo" type="button">🏟️ Echo<small>Gaung panggung</small></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔊 PENGATURAN AUDIO</h2>
+    <div class="control"><div class="control-head"><span>Output Volume</span><span id="volumeValue">50%</span></div><input type="range" id="volume" min="0" max="1.5" step="0.01" value="0.5"></div>
+    <div class="control"><div class="control-head"><span>Mic Sensitivity</span><span id="sensitivityValue">80%</span></div><input type="range" id="sensitivity" min="0.5" max="2" step="0.05" value="0.8"></div>
+    <div class="control"><div class="control-head"><span>Pitch Manual</span><span id="pitchValue">0</span></div><input type="range" id="pitchManual" min="-12" max="12" step="1" value="0"></div>
+    <div class="control"><div class="control-head"><span>Echo</span><span id="echoValue">0%</span></div><input type="range" id="echoSlider" min="0" max="0.8" step="0.01" value="0"></div>
+    <div class="control"><div class="control-head"><span>Distorsi</span><span id="distValue">0%</span></div><input type="range" id="distSlider" min="0" max="1" step="0.01" value="0"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎚️ 5-BAND EQUALIZER</h2>
+    <div class="control"><div class="control-head"><span>EQ PRESET</span><span id="eqPresetName">Anti Storing</span></div>
+      <div class="preset-row">
+        <button class="preset-btn" data-preset="flat" type="button">FLAT</button>
+        <button class="preset-btn" data-preset="bass" type="button">BASS BOOST</button>
+        <button class="preset-btn" data-preset="vocal" type="button">VOCAL CLEAR</button>
+        <button class="preset-btn" data-preset="studio" type="button">STUDIO</button>
+        <button class="preset-btn" data-preset="live" type="button">LIVE</button>
+        <button class="preset-btn active" data-preset="antistoring" type="button">ANTI STORING</button>
+      </div>
+    </div>
+    <div class="eq-grid">
+      <div class="eq-band"><div class="control-head"><span>SUB / BASS</span><span id="eq60Value">-4 dB</span></div><input id="eq60" type="range" min="-12" max="12" step="1" value="-4"><div class="eq-scale"><span>-12</span><span>60 Hz</span><span>+12</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>LOW MID</span><span id="eq250Value">-2 dB</span></div><input id="eq250" type="range" min="-12" max="12" step="1" value="-2"><div class="eq-scale"><span>-12</span><span>250 Hz</span><span>+12</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>MID</span><span id="eq1kValue">-6 dB</span></div><input id="eq1k" type="range" min="-12" max="12" step="1" value="-6"><div class="eq-scale"><span>-12</span><span>1 kHz</span><span>+12</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>HIGH MID</span><span id="eq4kValue">-6 dB</span></div><input id="eq4k" type="range" min="-12" max="12" step="1" value="-6"><div class="eq-scale"><span>-12</span><span>4 kHz</span><span>+12</span></div></div>
+      <div class="eq-band" style="grid-column:1/-1"><div class="control-head"><span>TREBLE / AIR</span><span id="eq12kValue">-3 dB</span></div><input id="eq12k" type="range" min="-12" max="12" step="1" value="-3"><div class="eq-scale"><span>-12</span><span>12 kHz</span><span>+12</span></div></div>
+    </div>
+    <div class="row">
+      <button class="action test" id="testBtn" type="button">🔊 TES SUARA</button>
+      <button class="action stop" id="stopBtn" type="button">■ STOP</button>
+    </div>
+  </div>
+
+  <div class="hint" id="debug">
+    <b>V5.0 - GABUNGAN TERBAIK • BY TAMA-ID</b><br>
+    Mesin Tone.js (efek pitch beneran jalan) + Anti-Feedback (echoCancellation ON + Notch Filter).<br><br>
+    <b>CARA PAKAI ANTI DENGING:</b> 1. Sambung Bluetooth dulu. 2. Buka di Chrome Android (HTTPS). 3. Klik MODE BLUETOOTH sampai ON. 4. Volume web cukup 50%, gedein volume fisik di speaker. 5. Speaker di belakang / samping, HP hadap mulut.<br><br>
+    <b>CATATAN JUJUR:</b> Efek Cewek / Cowok di sini adalah pitch + formant shifting, bukan AI voice conversion. Untuk suara 100% natural seperti manusia asli diperlukan model AI khusus.
+  </div>
+
+  <div class="footer">© 2026 <b>TAMA MIC FX</b> • BY TAMA-ID • PROFESSIONAL AUDIO EXPERIENCE • V5.0</div>
 </div>
-</section>
-
-<section class="panel">
-<h2>Visualizer Audio</h2>
-<canvas id="visual" width="700" height="140"></canvas>
-</section>
-
-<section class="panel">
-<h2>Pilih Efek Suara</h2>
-<div class="effects" id="effects">
-<button class="effect active" data-effect="normal">Normal<small>Suara asli</small></button>
-<button class="effect" data-effect="cewek">Cewek<small>Pitch tinggi</small></button>
-<button class="effect" data-effect="cowok">Cowok<small>Pitch rendah</small></button>
-<button class="effect" data-effect="robot">Robot<small>Modulasi suara</small></button>
-<button class="effect" data-effect="chipmunk">Chipmunk<small>Pitch sangat tinggi</small></button>
-<button class="effect" data-effect="monster">Monster<small>Pitch sangat rendah</small></button>
-<button class="effect" data-effect="radio">Radio<small>Filter komunikasi</small></button>
-<button class="effect" data-effect="echo">Echo<small>Suara bergema</small></button>
-</div>
-<p class="note" id="effectInfo">Normal: suara asli tanpa efek.</p>
-</section>
-
-<section class="panel">
-<h2>Pengaturan Audio</h2>
-<label>Volume output: <b id="volText">70%</b></label>
-<input id="volume" type="range" min="0" max="1" step=".01" value=".7">
-<label>Sensitivitas mikrofon: <b id="sensText">100%</b></label>
-<input id="sensitivity" type="range" min=".2" max="2" step=".05" value="1">
-<label>Pitch manual: <b id="pitchText">0</b></label>
-<input id="pitch" type="range" min="-12" max="12" step="1" value="0">
-<label>Echo: <b id="echoText">0%</b></label>
-<input id="echo" type="range" min="0" max=".8" step=".01" value="0">
-<label>Distorsi: <b id="distText">0%</b></label>
-<input id="distortion" type="range" min="0" max="1" step=".01" value="0">
-</section>
-
-<section class="panel">
-<h2>Catatan Kompatibilitas</h2>
-<p class="note">Gunakan HTTPS atau GitHub Pages. Izinkan akses mikrofon saat diminta. Gunakan earphone untuk mengurangi risiko feedback. Pemilihan perangkat Bluetooth dilakukan melalui pengaturan audio HP.</p>
-<p class="note">Efek Cewek dan Cowok pada versi ini merupakan perubahan pitch, bukan AI voice conversion. Untuk suara manusia yang benar-benar natural diperlukan model AI khusus.</p>
-</section>
-<footer>© 2026 Tama Mic FX · by Tama-ID</footer>
-</main>
 
 <script>
-(() => {
 "use strict";
-
 const $ = id => document.getElementById(id);
-let ctx=null,stream=null,source=null;
-let nodes={},active=false,raf=0;
-let effect="normal";
-
-const descriptions={
-normal:"Suara asli tanpa efek.",
-cewek:"Pitch tinggi. Belum merupakan konversi suara AI feminin.",
-cowok:"Pitch rendah. Belum merupakan konversi suara AI maskulin.",
-robot:"Modulasi suara robot.",
-chipmunk:"Pitch tinggi dan karakter suara kecil.",
-monster:"Pitch rendah dan karakter suara berat.",
-radio:"Filter frekuensi seperti komunikasi radio.",
-echo:"Efek gema audio."
-};
-
-function makeDistortion(amount){
-const curve=new Float32Array(44100);
-const k=amount*100;
-for(let i=0;i<curve.length;i++){
-const x=i*2/curve.length-1;
-curve[i]=amount===0?x:(3+k)*x*20*Math.PI/180/(Math.PI+k*Math.abs(x));
+const canvas = $("visual");
+const ctx2d = canvas.getContext("2d");
+const micBtn = $("micBtn");
+const micLabel = $("micLabel");
+const statusDot = $("statusDot");
+const dot = $("dot");
+const debug = $("debug");
+let mic=null, inputGain=null, highpass=null, notchFilters=[], pitch=null, chorus=null, distortion=null, filter=null, eqBands=[], delay=null, compressor=null, outputGain=null, limiter=null, analyser=null;
+let isOn=false, selectedEffect="normal", animationId=0, testSynth=null, testTimer=null, bluetoothMode=false;
+let manualPitch=0, manualEcho=0, manualDist=0;
+function showMessage(html){ debug.innerHTML=html; }
+function setStatus(text, active=false){
+  statusDot.textContent = active ? "LIVE • "+text : text;
+  dot.classList.toggle("on", active);
 }
-return curve;
+$("btBtn").addEventListener("click", ()=>{
+  bluetoothMode=!bluetoothMode;
+  const btn=$("btBtn");
+  btn.classList.toggle("active", bluetoothMode);
+  btn.textContent = bluetoothMode ? "📶 MODE BLUETOOTH: ON — Android + Speaker Bluetooth" : "📶 MODE BLUETOOTH: OFF — Klik untuk Android + Speaker Bluetooth";
+  showMessage(bluetoothMode ? "<b>MODE BLUETOOTH ON</b><br>Echo Cancellation browser AKTIF + Notch Anti-Feedback AKTIF." : "<b>MODE BLUETOOTH OFF</b><br>Mode normal.");
+});
+function resizeCanvas(){
+  const r=canvas.getBoundingClientRect(); const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(r.width*dpr)); canvas.height=Math.max(1,Math.round(r.height*dpr));
+  ctx2d.setTransform(dpr,0,0,dpr,0,0);
 }
-
-function buildGraph(){
-const input=ctx.createGain();
-const highpass=ctx.createBiquadFilter();
-highpass.type="highpass";
-highpass.frequency.value=100;
-
-const lowpass=ctx.createBiquadFilter();
-lowpass.type="lowpass";
-lowpass.frequency.value=18000;
-
-const pitchFilter=ctx.createBiquadFilter();
-pitchFilter.type="peaking";
-pitchFilter.frequency.value=1200;
-pitchFilter.Q.value=1;
-pitchFilter.gain.value=0;
-
-const robot=ctx.createOscillator();
-robot.frequency.value=28;
-const robotGain=ctx.createGain();
-robotGain.gain.value=0;
-
-const mod=ctx.createGain();
-mod.gain.value=1;
-robot.connect(robotGain);
-robotGain.connect(mod.gain);
-robot.start();
-
-const delay=ctx.createDelay(1);
-delay.delayTime.value=.25;
-const feedback=ctx.createGain();
-feedback.gain.value=.15;
-const echoMix=ctx.createGain();
-echoMix.gain.value=0;
-
-const dry=ctx.createGain();
-dry.gain.value=1;
-const wet=ctx.createGain();
-wet.gain.value=0;
-
-const distortion=ctx.createWaveShaper();
-distortion.oversample="4x";
-
-const compressor=ctx.createDynamicsCompressor();
-compressor.threshold.value=-22;
-compressor.knee.value=18;
-compressor.ratio.value=5;
-compressor.attack.value=.005;
-compressor.release.value=.2;
-
-const output=ctx.createGain();
-output.gain.value=.7;
-
-const analyser=ctx.createAnalyser();
-analyser.fftSize=256;
-
-input.connect(highpass);
-highpass.connect(lowpass);
-lowpass.connect(pitchFilter);
-pitchFilter.connect(mod);
-mod.connect(dry);
-dry.connect(distortion);
-
-mod.connect(delay);
-delay.connect(feedback);
-feedback.connect(delay);
-delay.connect(wet);
-wet.connect(distortion);
-
-distortion.connect(compressor);
-compressor.connect(output);
-output.connect(analyser);
-analyser.connect(ctx.destination);
-
-nodes={input,highpass,lowpass,pitchFilter,robot,robotGain,mod,delay,feedback,dry,wet,distortion,compressor,output,analyser};
+window.addEventListener("resize", resizeCanvas); resizeCanvas();
+function drawVisual(){
+  cancelAnimationFrame(animationId);
+  const render=()=>{
+    animationId=requestAnimationFrame(render);
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    ctx2d.clearRect(0,0,w,h); ctx2d.fillStyle="#030711"; ctx2d.fillRect(0,0,w,h);
+    if(!isOn||!analyser){ ctx2d.fillStyle="#60738f"; ctx2d.font="12px sans-serif"; ctx2d.textAlign="center"; ctx2d.fillText("MICROPHONE STANDBY — TAMA-ID", w/2, h/2+4); return; }
+    const values=analyser.getValue(); const gap=3; const barWidth=Math.max(1,(w-gap*values.length)/values.length);
+    values.forEach((db,i)=>{
+      const level=Math.max(0,Math.min(1,(db+90)/85)); const barHeight=Math.max(3,level*(h-14));
+      const g=ctx2d.createLinearGradient(0,h-barHeight,0,h); g.addColorStop(0,"#35e7ae"); g.addColorStop(.55,"#268aff"); g.addColorStop(1,"#07449e");
+      ctx2d.fillStyle=g; ctx2d.fillRect(i*(barWidth+gap), h-barHeight, barWidth, barHeight);
+    });
+  }; render();
 }
-
-function updateEffect(){
-if(!nodes.input)return;
-const n=nodes;
-n.pitchFilter.gain.value=0;
-n.pitchFilter.frequency.value=1200;
-n.lowpass.frequency.value=18000;
-n.highpass.frequency.value=100;
-n.robotGain.gain.value=0;
-n.dry.gain.value=1;
-n.wet.gain.value=0;
-n.feedback.gain.value=.15;
-n.delay.delayTime.value=.25;
-n.distortion.curve=makeDistortion(Number($("distortion").value));
-
-let pitch=Number($("pitch").value);
-switch(effect){
-case "cewek":pitch+=5;break;
-case "cowok":pitch-=4;break;
-case "chipmunk":pitch+=10;break;
-case "monster":pitch-=8;break;
-case "robot":
-n.robotGain.gain.value=.35;
-n.pitchFilter.frequency.value=1800;
-n.distortion.curve=makeDistortion(.35);
-break;
-case "radio":
-n.highpass.frequency.value=450;
-n.lowpass.frequency.value=3200;
-n.distortion.curve=makeDistortion(.12);
-break;
-case "echo":
-n.wet.gain.value=.55;
-n.feedback.gain.value=.32;
-break;
+drawVisual();
+function createAudioGraph(){
+  mic=new Tone.UserMedia();
+  inputGain=new Tone.Gain(Number($("sensitivity").value));
+  highpass=new Tone.Filter(120,"highpass");
+  notchFilters=[
+    new Tone.Filter({frequency:1000,type:"notch",Q:8}),
+    new Tone.Filter({frequency:2500,type:"notch",Q:8}),
+    new Tone.Filter({frequency:4000,type:"notch",Q:8})
+  ];
+  pitch=new Tone.PitchShift(0);
+  chorus=new Tone.Chorus(1.5,3.5,0).start(); chorus.wet.value=0;
+  distortion=new Tone.Distortion({distortion:0,oversample:"4x",wet:0});
+  filter=new Tone.Filter({frequency:18000,type:"lowpass",rolloff:-12,Q:0.7});
+  eqBands=[
+    new Tone.Filter({frequency:60,type:"lowshelf",gain:Number($("eq60").value),Q:0.7}),
+    new Tone.Filter({frequency:250,type:"peaking",gain:Number($("eq250").value),Q:1}),
+    new Tone.Filter({frequency:1000,type:"peaking",gain:Number($("eq1k").value),Q:1}),
+    new Tone.Filter({frequency:4000,type:"peaking",gain:Number($("eq4k").value),Q:1}),
+    new Tone.Filter({frequency:12000,type:"highshelf",gain:Number($("eq12k").value),Q:0.7})
+  ];
+  delay=new Tone.FeedbackDelay({delayTime:0.28,feedback:0.15,wet:0});
+  compressor=new Tone.Compressor({threshold:-28,ratio:8,attack:0.002,release:0.15,knee:5});
+  outputGain=new Tone.Gain(Number($("volume").value));
+  limiter=new Tone.Limiter(-6);
+  analyser=new Tone.Analyser("fft",64);
+  mic.connect(inputGain); inputGain.connect(highpass);
+  highpass.connect(notchFilters[0]); notchFilters[0].connect(notchFilters[1]); notchFilters[1].connect(notchFilters[2]); notchFilters[2].connect(pitch);
+  pitch.connect(chorus); chorus.connect(distortion); distortion.connect(filter); filter.connect(eqBands[0]);
+  for(let i=0;i<eqBands.length-1;i++) eqBands[i].connect(eqBands[i+1]);
+  eqBands[eqBands.length-1].connect(delay); delay.connect(compressor); compressor.connect(outputGain); outputGain.connect(limiter); limiter.connect(analyser); limiter.toDestination();
 }
-n.pitchFilter.detune.value=pitch*100;
-n.wet.gain.value=Math.max(n.wet.gain.value,Number($("echo").value));
+function applyEffect(){
+  if(!isOn||!pitch) return;
+  pitch.pitch=manualPitch; chorus.wet.value=0; distortion.distortion=manualDist; distortion.wet.value=manualDist>0?0.5:0;
+  filter.frequency.rampTo(18000,0.08); filter.Q.value=0.7;
+  delay.wet.value=Math.max(manualEcho,0); delay.feedback.value=0.15; delay.delayTime.value=0.28;
+  if(highpass) highpass.frequency.rampTo(120,0.1);
+  switch(selectedEffect){
+    case "robot": pitch.pitch=manualPitch-1; distortion.distortion=0.55; distortion.wet.value=0.42; filter.frequency.rampTo(3200,0.08); filter.Q.value=1.4; break;
+    case "cewek":
+      pitch.pitch=manualPitch+8;
+      if(highpass) highpass.frequency.rampTo(220,0.12);
+      chorus.wet.value=0.25;
+      filter.frequency.rampTo(10500,0.12);
+      delay.wet.value=Math.max(manualEcho,0.06); delay.delayTime.value=0.11; delay.feedback.value=0.1;
+      break;
+    case "cowok": pitch.pitch=manualPitch-4; if(highpass) highpass.frequency.rampTo(70,0.12); filter.frequency.rampTo(9000,0.12); break;
+    case "chipmunk": pitch.pitch=manualPitch+12; filter.frequency.rampTo(10000,0.08); break;
+    case "monster": pitch.pitch=manualPitch-8; distortion.distortion=0.28; distortion.wet.value=0.28; filter.frequency.rampTo(4500,0.08); break;
+    case "radio": filter.frequency.rampTo(2800,0.08); filter.Q.value=1.3; distortion.distortion=0.15; distortion.wet.value=0.18; break;
+    case "echo": delay.wet.value=Math.max(manualEcho,0.22); delay.delayTime.value=0.32; delay.feedback.value=0.25; break;
+  }
+  setStatus(selectedEffect.toUpperCase()+(bluetoothMode?" • BT":""), true);
+  showMessage("<b>EFEK AKTIF: "+selectedEffect.toUpperCase()+(bluetoothMode?" • MODE BLUETOOTH":"")+"</b><br>Anti-feedback aktif. Mesin Tone.js PitchShift jalan.");
 }
-
-function updateControls(){
-if(!nodes.output)return;
-nodes.output.gain.setTargetAtTime(Number($("volume").value),ctx.currentTime,.04);
-nodes.input.gain.setTargetAtTime(Number($("sensitivity").value),ctx.currentTime,.04);
-updateEffect();
+document.querySelectorAll(".efek-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".efek-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active");
+    selectedEffect=btn.dataset.efek;
+    if(isOn) applyEffect(); else showMessage("<b>"+selectedEffect.toUpperCase()+"</b> dipilih. Aktifkan mikrofon untuk menggunakannya.");
+  });
+});
+$("testBtn").addEventListener("click", async ()=>{
+  try{
+    await Tone.start();
+    if(testTimer) clearTimeout(testTimer);
+    if(testSynth){ testSynth.dispose(); testSynth=null; }
+    const testGain=new Tone.Gain(Number($("volume").value)).toDestination();
+    testSynth=new Tone.Synth({oscillator:{type:"sine"},envelope:{attack:0.015,decay:0.12,sustain:0.12,release:0.2}}).connect(testGain);
+    testSynth.volume.value=-15;
+    testSynth.triggerAttackRelease("C5","8n"); testSynth.triggerAttackRelease("E5","8n","+0.25"); testSynth.triggerAttackRelease("G5","8n","+0.5");
+    showMessage("<b>TES SUARA DIJALANKAN</b><br>Kalo bunyi di speaker Bluetooth, berarti output udah bener.");
+    testTimer=setTimeout(()=>{ if(testSynth){testSynth.dispose(); testSynth=null;} try{testGain.dispose();}catch{} testTimer=null; },1800);
+  }catch(e){ showMessage("<b>TES GAGAL:</b> "+String(e.message||e)); }
+});
+async function stopMic(show=true){
+  isOn=false; micBtn.classList.remove("on"); micBtn.textContent="🎤"; micLabel.textContent="Tekan untuk mengaktifkan mikrofon"; setStatus("OFF");
+  const oldMic=mic; mic=null;
+  if(oldMic){ try{await oldMic.close();}catch{} try{oldMic.dispose();}catch{} }
+  [...notchFilters,...eqBands,inputGain,highpass,pitch,chorus,distortion,filter,delay,compressor,outputGain,limiter,analyser].forEach(n=>{ if(n){ try{n.dispose();}catch{} } });
+  eqBands=[]; notchFilters=[]; inputGain=highpass=pitch=chorus=distortion=filter=delay=compressor=outputGain=limiter=analyser=null;
+  if(show) showMessage("<b>MIKROFON OFF</b><br>Jalur audio dihentikan.");
 }
-
 async function startMic(){
-if(active)return;
-$("start").disabled=true;
-$("status").textContent="Meminta izin mikrofon...";
-try{
-if(!navigator.mediaDevices?.getUserMedia)throw new Error("Browser tidak mendukung akses mikrofon. Gunakan HTTPS.");
-stream=await navigator.mediaDevices.getUserMedia({
-audio:{
-echoCancellation:true,
-noiseSuppression:true,
-autoGainControl:false
+  if(isOn) return;
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){ showMessage("<b>HTTPS DIPERLUKAN</b><br>Buka via HTTPS / GitHub Pages di Chrome Android."); return; }
+  micBtn.disabled=true; micLabel.textContent="Mengaktifkan mikrofon...";
+  try{
+    await Tone.start(); createAudioGraph();
+    await mic.open({echoCancellation:true, noiseSuppression:true, autoGainControl:false});
+    isOn=true; applyEffect(); micBtn.classList.add("on"); micBtn.textContent="🎙️"; micLabel.textContent="MIC AKTIF • Silakan berbicara";
+    showMessage("<b>MIKROFON AKTIF"+(bluetoothMode?" • MODE BLUETOOTH":"")+"</b><br>Anti-feedback aktif.");
+  }catch(e){ await stopMic(false); micLabel.textContent="Gagal mengaktifkan mikrofon"; setStatus("ERROR"); showMessage("<b>GAGAL:</b> "+String(e.message||e)); }
+  finally{ micBtn.disabled=false; }
 }
-});
-const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-if(!AudioContextClass)throw new Error("Web Audio tidak didukung browser ini.");
-ctx=new AudioContextClass();
-await ctx.resume();
-buildGraph();
-source=ctx.createMediaStreamSource(stream);
-source.connect(nodes.input);
-active=true;
-updateControls();
-$("dot").classList.add("on");
-$("status").textContent="Mikrofon aktif — "+effect;
-$("stop").disabled=false;
-draw();
-}catch(err){
-cleanup();
-$("status").textContent="Gagal: "+err.message;
-$("start").disabled=false;
+const eqDefs=[{id:"eq60",valueId:"eq60Value",index:0},{id:"eq250",valueId:"eq250Value",index:1},{id:"eq1k",valueId:"eq1kValue",index:2},{id:"eq4k",valueId:"eq4kValue",index:3},{id:"eq12k",valueId:"eq12kValue",index:4}];
+const eqPresets={flat:{name:"Flat",values:[0,0,0,0,0]},bass:{name:"Bass Boost",values:[6,4,0,-1,1]},vocal:{name:"Vocal Clear",values:[-2,-1,3,4,2]},studio:{name:"Studio",values:[2,1,-1,2,3]},live:{name:"Live",values:[3,1,2,3,1]},antistoring:{name:"Anti Storing",values:[-4,-2,-6,-6,-3]}};
+function setEqValues(values,key=null){
+  eqDefs.forEach((b,i)=>{ const s=$(b.id); const v=Math.max(-12,Math.min(12,Number(values[i])||0)); s.value=String(v); $(b.valueId).textContent=(v>0?"+":"")+v+" dB"; if(eqBands[b.index]) eqBands[b.index].gain.rampTo(v,0.08); });
+  document.querySelectorAll(".preset-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.preset===key));
+  $("eqPresetName").textContent=key?eqPresets[key].name:"Custom";
 }
-}
-
-function cleanup(){
-active=false;
-cancelAnimationFrame(raf);
-if(stream)stream.getTracks().forEach(t=>t.stop());
-stream=null;
-try{source?.disconnect()}catch(e){}
-source=null;
-if(ctx){
-ctx.close().catch(()=>{});
-ctx=null;
-}
-nodes={};
-$("dot").classList.remove("on");
-$("stop").disabled=true;
-$("start").disabled=false;
-}
-
-function draw(){
-if(!active||!nodes.analyser)return;
-const canvas=$("visual");
-const c=canvas.getContext("2d");
-const a=nodes.analyser;
-const data=new Uint8Array(a.frequencyBinCount);
-a.getByteFrequencyData(data);
-c.clearRect(0,0,canvas.width,canvas.height);
-const width=canvas.width/data.length;
-for(let i=0;i<data.length;i++){
-const h=data[i]/255*canvas.height;
-c.fillStyle=`hsl(${155+i*1.1},85%,${45+h/8}%)`;
-c.fillRect(i*width,canvas.height-h,Math.max(1,width-2),h);
-}
-raf=requestAnimationFrame(draw);
-}
-
-$("start").addEventListener("click",startMic);
-$("stop").addEventListener("click",cleanup);
-
-document.querySelectorAll(".effect").forEach(btn=>{
-btn.addEventListener("click",()=>{
-effect=btn.dataset.effect;
-document.querySelectorAll(".effect").forEach(b=>b.classList.toggle("active",b===btn));
-$("effectInfo").textContent=descriptions[effect];
-if(active){
-updateEffect();
-$("status").textContent="Mikrofon aktif — "+effect;
-}
-});
-});
-
-[
-["volume","volText",v=>Math.round(v*100)+"%"],
-["sensitivity","sensText",v=>Math.round(v*100)+"%"],
-["pitch","pitchText",v=>v],
-["echo","echoText",v=>Math.round(v*100)+"%"],
-["distortion","distText",v=>Math.round(v*100)+"%"]
-].forEach(([id,text,format])=>{
-$(id).addEventListener("input",()=>{
-$(text).textContent=format(Number($(id).value));
-updateControls();
-});
-});
-
-window.addEventListener("pagehide",cleanup);
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden&&active){
-$("status").textContent="Aplikasi berada di latar belakang";
-}
-});
-})();
+eqDefs.forEach(b=>{ $(b.id).addEventListener("input", e=>{ const v=Number(e.target.value); $(b.valueId).textContent=(v>0?"+":"")+v+" dB"; if(eqBands[b.index]) eqBands[b.index].gain.rampTo(v,0.08); document.querySelectorAll(".preset-btn").forEach(x=>x.classList.remove("active")); $("eqPresetName").textContent="Custom"; }); });
+document.querySelectorAll(".preset-btn").forEach(btn=>{ btn.addEventListener("click", ()=>{ const k=btn.dataset.preset; setEqValues(eqPresets[k].values,k); showMessage("<b>EQ "+eqPresets[k].name.toUpperCase()+"</b><br>Equalizer diterapkan."); }); });
+micBtn.addEventListener("click", ()=>{ if(isOn) stopMic(); else startMic(); });
+$("stopBtn").addEventListener("click", ()=>stopMic());
+$("volume").addEventListener("input", e=>{ const v=Number(e.target.value); $("volumeValue").textContent=Math.round(v*100)+"%"; if(outputGain) outputGain.gain.rampTo(v,0.06); });
+$("sensitivity").addEventListener("input", e=>{ const v=Number(e.target.value); $("sensitivityValue").textContent=Math.round(v*100)+"%"; if(inputGain) inputGain.gain.rampTo(v,0.06); });
+$("pitchManual").addEventListener("input", e=>{ manualPitch=Number(e.target.value); $("pitchValue").textContent=manualPitch; if(isOn) applyEffect(); });
+$("echoSlider").addEventListener("input", e=>{ manualEcho=Number(e.target.value); $("echoValue").textContent=Math.round(manualEcho*100)+"%"; if(isOn) applyEffect(); });
+$("distSlider").addEventListener("input", e=>{ manualDist=Number(e.target.value); $("distValue").textContent=Math.round(manualDist*100)+"%"; if(isOn) applyEffect(); });
+window.addEventListener("pagehide", ()=>{ if(mic){ try{mic.close();}catch{} } [...notchFilters,...eqBands,inputGain,highpass,pitch,chorus,distortion,filter,delay,compressor,outputGain,limiter,analyser].forEach(n=>{ if(n){ try{n.dispose();}catch{} } }); if(testSynth){ try{testSynth.dispose();}catch{} } });
 </script>
 </body>
 </html>
