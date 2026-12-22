@@ -45,67 +45,60 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue2);outline-
       <button id="micBtn" class="mic-btn" type="button" aria-label="Mulai atau hentikan mikrofon">🎤</button>
       <div class="mic-label" id="micLabel">Tekan untuk mengaktifkan mikrofon</div>
     </div>
-
     <button id="btBtn" class="bt-mode" type="button">📶 MODE BLUETOOTH: OFF - Klik untuk Android + Speaker Bluetooth</button>
-
     <div class="section-title">AUDIO EFFECTS</div>
     <div class="grid">
       <button class="efek-btn active" data-efek="normal" type="button">🎙️ Normal<small>Suara natural</small></button>
       <button class="efek-btn" data-efek="robot" type="button">🤖 Robot<small>Digital metallic</small></button>
-      <button class="efek-btn" data-efek="cewek" type="button">👩 Cewek<small>Pitch + karakter vokal lebih ringan</small></button>
+      <button class="efek-btn" data-efek="cewek" type="button">👩 Cewek PRO<small>Formant shift + airy - mirip cewek beneran</small></button>
       <button class="efek-btn" data-efek="cowok" type="button">👨 Cowok<small>Pitch + karakter vokal lebih tebal</small></button>
       <button class="efek-btn" data-efek="chipmunk" type="button">🐿️ Chipmunk<small>Pitch sangat tinggi</small></button>
       <button class="efek-btn" data-efek="monster" type="button">👹 Monster<small>Deep dan gritty</small></button>
       <button class="efek-btn" data-efek="radio" type="button">📻 Radio<small>Karakter radio</small></button>
       <button class="efek-btn" data-efek="echo" type="button">🏟️ Echo<small>Gaung panggung</small></button>
     </div>
-
     <div class="section-title">SOUND CONTROL</div>
     <div class="control">
-      <div class="control-head"><span>🔊 Output Volume</span><span id="volumeValue">100%</span></div>
-      <input type="range" id="volume" min="0" max="2" step="0.01" value="1">
+      <div class="control-head"><span>🔊 Output Volume</span><span id="volumeValue">65%</span></div>
+      <input type="range" id="volume" min="0" max="2" step="0.01" value="0.65">
     </div>
     <div class="control">
-      <div class="control-head"><span>🎚️ Mic Sensitivity</span><span id="sensitivityValue">130%</span></div>
-      <input type="range" id="sensitivity" min="0.5" max="2.5" step="0.05" value="1.3">
+      <div class="control-head"><span>🎚️ Mic Sensitivity</span><span id="sensitivityValue">95%</span></div>
+      <input type="range" id="sensitivity" min="0.5" max="2.5" step="0.05" value="0.95">
     </div>
     <div class="section-title">5-BAND EQUALIZER</div>
     <div class="control">
-      <div class="control-head"><span>🎛️ EQ PRESET</span><span id="eqPresetName">Flat</span></div>
+      <div class="control-head"><span>🎛️ EQ PRESET</span><span id="eqPresetName">Anti Storing</span></div>
       <div class="eq-presets">
-        <button class="preset-btn active" data-preset="flat" type="button">FLAT</button>
+        <button class="preset-btn" data-preset="flat" type="button">FLAT</button>
         <button class="preset-btn" data-preset="bass" type="button">BASS BOOST</button>
         <button class="preset-btn" data-preset="vocal" type="button">VOCAL CLEAR</button>
         <button class="preset-btn" data-preset="studio" type="button">STUDIO</button>
         <button class="preset-btn" data-preset="live" type="button">LIVE</button>
+        <button class="preset-btn active" data-preset="antistoring" type="button">ANTI STORING</button>
       </div>
     </div>
     <div class="eq-grid" id="eqControls">
-      <div class="eq-band"><div class="control-head"><span>SUB / BASS</span><span id="eq60Value">0 dB</span></div><input id="eq60" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>60 Hz</span><span>+12 dB</span></div></div>
-      <div class="eq-band"><div class="control-head"><span>LOW MID</span><span id="eq250Value">0 dB</span></div><input id="eq250" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>250 Hz</span><span>+12 dB</span><span></span></div></div>
-      <div class="eq-band"><div class="control-head"><span>MID</span><span id="eq1kValue">0 dB</span></div><input id="eq1k" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>1 kHz</span><span>+12 dB</span></div></div>
-      <div class="eq-band"><div class="control-head"><span>HIGH MID</span><span id="eq4kValue">0 dB</span></div><input id="eq4k" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>4 kHz</span><span>+12 dB</span></div></div>
-      <div class="eq-band" style="grid-column:1/-1"><div class="control-head"><span>TREBLE / AIR</span><span id="eq12kValue">0 dB</span></div><input id="eq12k" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>12 kHz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>SUB / BASS</span><span id="eq60Value">-2 dB</span></div><input id="eq60" type="range" min="-12" max="12" step="1" value="-2"><div class="eq-scale"><span>-12 dB</span><span>60 Hz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>LOW MID</span><span id="eq250Value">0 dB</span></div><input id="eq250" type="range" min="-12" max="12" step="1" value="0"><div class="eq-scale"><span>-12 dB</span><span>250 Hz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>MID</span><span id="eq1kValue">-4 dB</span></div><input id="eq1k" type="range" min="-12" max="12" step="1" value="-4"><div class="eq-scale"><span>-12 dB</span><span>1 kHz</span><span>+12 dB</span></div></div>
+      <div class="eq-band"><div class="control-head"><span>HIGH MID</span><span id="eq4kValue">-5 dB</span></div><input id="eq4k" type="range" min="-12" max="12" step="1" value="-5"><div class="eq-scale"><span>-12 dB</span><span>4 kHz</span><span>+12 dB</span></div></div>
+      <div class="eq-band" style="grid-column:1/-1"><div class="control-head"><span>TREBLE / AIR</span><span id="eq12kValue">-2 dB</span></div><input id="eq12k" type="range" min="-12" max="12" step="1" value="-2"><div class="eq-scale"><span>-12 dB</span><span>12 kHz</span><span>+12 dB</span></div></div>
     </div>
-
     <div class="row">
       <button class="action test" id="testBtn" type="button">🔊 TES SUARA</button>
       <button class="action stop" id="stopBtn" type="button">■ STOP</button>
     </div>
     <div class="hint" id="debug" role="status" aria-live="polite">
-      <b>CARA PAKAI ANDROID + BLUETOOTH</b><br>
-      1. Sambungkan speaker Bluetooth dulu, puter lagu, pastiin bunyi.<br>
-      2. Buka web ini di Google Chrome Android (HTTPS).<br>
-      3. Klik MODE BLUETOOTH sampai jadi ON.<br>
-      4. Tekan TES SUARA, harusnya bunyi di speaker.<br>
-      5. Baru tekan tombol mikrofon dan izinkan mic.<br>
-      6. Jarak HP ke speaker minimal 2-3 meter biar gak feedback.<br><br>
-      <b>Catatan:</b> iPhone + Bluetooth lewat browser dikunci Apple, jadi pake Android untuk mode Bluetooth. iPhone pake kabel AUX.
+      <b>CARA PAKAI BIAR GAK DENGING + CEWEK MIRIP</b><br>
+      1. Sambungkan Bluetooth dulu, baru buka web di Chrome Android.<br>
+      2. Volume web 65%, gedein volume fisik di speaker-nya.<br>
+      3. Untuk efek CEWEK: ngomongnya agak pelan, agak manja, nada agak naik, jangan teriak. Suara cewek itu dari cara ngomongnya juga, bukan cuma efeknya.<br>
+      4. Jarak HP ke speaker 2-3 meter, mic hadap mulut, bukan hadap speaker.
     </div>
   </main>
-  <div class="footer">TAMA MIC FX • PROFESSIONAL AUDIO EXPERIENCE • v2.0 ANDROID BT</div>
+  <div class="footer">TAMA MIC FX • PROFESSIONAL AUDIO EXPERIENCE • v3.0 ANTI-FEEDBACK + CEWEK PRO</div>
 </div>
-
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -115,9 +108,10 @@ const micBtn = $("micBtn");
 const micLabel = $("micLabel");
 const statusDot = $("statusDot");
 const debug = $("debug");
-
 let mic = null;
 let inputGain = null;
+let gate = null;
+let highpass = null;
 let pitch = null;
 let distortion = null;
 let filter = null;
@@ -134,23 +128,18 @@ let animationId = 0;
 let testSynth = null;
 let testTimer = null;
 let bluetoothMode = false;
-
 function showMessage(html) { debug.innerHTML = html; }
 function setStatus(text, active = false) {
   statusDot.textContent = "● " + text;
   statusDot.style.color = active ? "#62b0ff" : "#94a3b8";
 }
-
 $("btBtn").addEventListener("click", () => {
   bluetoothMode = !bluetoothMode;
   const btn = $("btBtn");
   btn.classList.toggle("active", bluetoothMode);
   btn.textContent = bluetoothMode ? "📶 MODE BLUETOOTH: ON - Android + Speaker Bluetooth" : "📶 MODE BLUETOOTH: OFF - Klik untuk Android + Speaker Bluetooth";
-  showMessage(bluetoothMode
-    ? "<b>MODE BLUETOOTH ON</b><br>Optimasi untuk Android: echo cancellation OFF, output dibuka full ke speaker Bluetooth. Pastikan speaker sudah tersambung sebelum tekan mic."
-    : "<b>MODE BLUETOOTH OFF</b><br>Mode normal (speaker HP / kabel AUX).");
+  showMessage(bluetoothMode ? "<b>MODE BLUETOOTH ON</b><br>Anti-feedback aktif. Output dibuka full ke speaker Bluetooth." : "<b>MODE BLUETOOTH OFF</b><br>Mode normal (speaker HP / kabel AUX).");
 });
-
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -160,7 +149,6 @@ function resizeCanvas() {
 }
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
-
 function drawVisual() {
   cancelAnimationFrame(animationId);
   const render = () => {
@@ -193,15 +181,20 @@ function drawVisual() {
   render();
 }
 drawVisual();
-
 function createAudioGraph() {
   mic = new Tone.UserMedia();
   inputGain = new Tone.Gain(Number($("sensitivity").value));
+  // ANTI-FEEDBACK: Gate nutup mic kalo lu gak ngomong, biar suara speaker gak masuk lagi
+  gate = new Tone.Gate(-42, 0.1);
+  // Highpass 90Hz buang dengung bass yang bikin storing
+  highpass = new Tone.Filter(90, "highpass");
   pitch = new Tone.PitchShift(0);
+  // 4 filter formant khusus cewek/cowok, lebih banyak dari sebelumnya
   voiceToneFilters = [
     new Tone.Filter({frequency: 700, type: "peaking", Q: 1.1, gain: 0}),
     new Tone.Filter({frequency: 1500, type: "peaking", Q: 1.1, gain: 0}),
-    new Tone.Filter({frequency: 2800, type: "peaking", Q: 1.1, gain: 0})
+    new Tone.Filter({frequency: 2800, type: "peaking", Q: 1.1, gain: 0}),
+    new Tone.Filter({frequency: 5000, type: "highshelf", Q: 0.7, gain: 0})
   ];
   distortion = new Tone.Distortion({distortion: 0, oversample: "4x", wet: 0});
   filter = new Tone.Filter({frequency: 18000, type: "lowpass", rolloff: -12, Q: 0.7});
@@ -218,7 +211,9 @@ function createAudioGraph() {
   limiter = new Tone.Limiter(-3);
   analyser = new Tone.Analyser("fft", 64);
   mic.connect(inputGain);
-  inputGain.connect(pitch);
+  inputGain.connect(gate);
+  gate.connect(highpass);
+  highpass.connect(pitch);
   pitch.connect(voiceToneFilters[0]);
   for (let i = 0; i < voiceToneFilters.length - 1; i++) {
     voiceToneFilters[i].connect(voiceToneFilters[i + 1]);
@@ -234,14 +229,14 @@ function createAudioGraph() {
   limiter.connect(analyser);
   limiter.toDestination();
 }
-
 function applyEffect() {
   if (!isOn || !pitch) return;
   pitch.pitch = 0;
   const neutralTone = [
     {frequency: 700, gain: 0},
     {frequency: 1500, gain: 0},
-    {frequency: 2800, gain: 0}
+    {frequency: 2800, gain: 0},
+    {frequency: 5000, gain: 0}
   ];
   voiceToneFilters.forEach((node, i) => {
     node.frequency.rampTo(neutralTone[i].frequency, 0.12);
@@ -254,6 +249,8 @@ function applyEffect() {
   delay.wet.value = 0;
   delay.feedback.value = 0.2;
   delay.delayTime.value = 0.28;
+  // Kembalikan highpass ke normal
+  if (highpass) highpass.frequency.rampTo(90, 0.1);
   switch (selectedEffect) {
     case "robot":
       pitch.pitch = -1;
@@ -263,24 +260,40 @@ function applyEffect() {
       filter.Q.value = 1.4;
       break;
     case "cewek":
-      pitch.pitch = 2;
-      voiceToneFilters[0].frequency.rampTo(850, 0.12);
-      voiceToneFilters[0].gain.rampTo(-1.5, 0.12);
-      voiceToneFilters[1].frequency.rampTo(1900, 0.12);
-      voiceToneFilters[1].gain.rampTo(2.8, 0.12);
-      voiceToneFilters[2].frequency.rampTo(3200, 0.12);
-      voiceToneFilters[2].gain.rampTo(2, 0.12);
-      filter.frequency.rampTo(10500, 0.12);
+      // === CEWEK PRO V3 ===
+      // 1. Pitch naik 5 semitone (lebih tinggi dari v2 yang cuma 2, biar beneran beda)
+      pitch.pitch = 5;
+      // 2. Buang bass cowok, mic jadi gak tebel
+      if (highpass) highpass.frequency.rampTo(190, 0.12);
+      // 3. FORMANT SHIFT: geser resonansi vokal cowok -> cewek
+      // Formant cewek itu lebih tinggi & lebih terang
+      voiceToneFilters[0].frequency.rampTo(980, 0.12);
+      voiceToneFilters[0].gain.rampTo(-4, 0.12);
+      voiceToneFilters[1].frequency.rampTo(2150, 0.12);
+      voiceToneFilters[1].gain.rampTo(4.5, 0.12);
+      voiceToneFilters[2].frequency.rampTo(3400, 0.12);
+      voiceToneFilters[2].gain.rampTo(3.5, 0.12);
+      // 4. AIR / breathiness: boost frekuensi atas biar kedengeran ringan & lembut
+      voiceToneFilters[3].frequency.rampTo(6500, 0.12);
+      voiceToneFilters[3].gain.rampTo(5, 0.12);
+      // 5. Lowpass agak diturunin biar gak kasar
+      filter.frequency.rampTo(11500, 0.12);
+      // 6. Sedikit echo halus biar suara gak kering & lebih manis
+      delay.wet.value = 0.08;
+      delay.delayTime.value = 0.12;
+      delay.feedback.value = 0.12;
       break;
     case "cowok":
-      pitch.pitch = -2;
-      voiceToneFilters[0].frequency.rampTo(520, 0.12);
-      voiceToneFilters[0].gain.rampTo(2.8, 0.12);
-      voiceToneFilters[1].frequency.rampTo(1150, 0.12);
-      voiceToneFilters[1].gain.rampTo(1.8, 0.12);
-      voiceToneFilters[2].frequency.rampTo(2500, 0.12);
-      voiceToneFilters[2].gain.rampTo(-2, 0.12);
-      filter.frequency.rampTo(9500, 0.12);
+      pitch.pitch = -3;
+      if (highpass) highpass.frequency.rampTo(70, 0.12);
+      voiceToneFilters[0].frequency.rampTo(480, 0.12);
+      voiceToneFilters[0].gain.rampTo(4, 0.12);
+      voiceToneFilters[1].frequency.rampTo(1100, 0.12);
+      voiceToneFilters[1].gain.rampTo(2.5, 0.12);
+      voiceToneFilters[2].frequency.rampTo(2400, 0.12);
+      voiceToneFilters[2].gain.rampTo(-3, 0.12);
+      voiceToneFilters[3].gain.rampTo(-2, 0.12);
+      filter.frequency.rampTo(9000, 0.12);
       break;
     case "chipmunk":
       pitch.pitch = 9;
@@ -307,7 +320,6 @@ function applyEffect() {
   setStatus("LIVE • " + selectedEffect.toUpperCase() + (bluetoothMode ? " • BT" : ""), true);
   showMessage("<b>EFEK AKTIF: " + selectedEffect.toUpperCase() + (bluetoothMode ? " • MODE BLUETOOTH" : "") + "</b><br>Efek diterapkan ke jalur audio mikrofon.");
 }
-
 document.querySelectorAll(".efek-btn").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".efek-btn").forEach(b => b.classList.remove("active"));
@@ -317,7 +329,6 @@ document.querySelectorAll(".efek-btn").forEach(button => {
     else showMessage("<b>" + selectedEffect.toUpperCase() + "</b> dipilih. Aktifkan mikrofon untuk menggunakannya.");
   });
 });
-
 $("testBtn").addEventListener("click", async () => {
   try {
     await Tone.start();
@@ -342,7 +353,6 @@ $("testBtn").addEventListener("click", async () => {
     showMessage("<b>TES SUARA GAGAL:</b> " + String(error.message || error));
   }
 });
-
 async function stopMic(show = true) {
   isOn = false;
   micBtn.classList.remove("on");
@@ -355,15 +365,14 @@ async function stopMic(show = true) {
     try { await oldMic.close(); } catch (_) {}
     try { oldMic.dispose(); } catch (_) {}
   }
-  [...voiceToneFilters, ...eqBands, inputGain, pitch, distortion, filter, delay, compressor, outputGain, limiter, analyser].forEach(node => {
+  [...voiceToneFilters, ...eqBands, inputGain, pitch, gate, highpass, distortion, filter, delay, compressor, outputGain, limiter, analyser].forEach(node => {
     if (node) { try { node.dispose(); } catch (_) {} }
   });
   eqBands = [];
   voiceToneFilters = [];
-  inputGain = pitch = distortion = filter = delay = compressor = outputGain = limiter = analyser = null;
+  inputGain = pitch = gate = highpass = distortion = filter = delay = compressor = outputGain = limiter = analyser = null;
   if (show) showMessage("<b>MIKROFON OFF</b><br>Jalur audio sudah dihentikan dan dibersihkan.");
 }
-
 async function startMic() {
   if (isOn) return;
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
@@ -374,8 +383,6 @@ async function startMic() {
   micLabel.textContent = "Mengaktifkan mikrofon...";
   try {
     await Tone.start();
-    // FIX ANDROID + BLUETOOTH: matikan semua processing bawaan browser
-    // biar suara gak kepotong & output tetep ke speaker Bluetooth A2DP
     createAudioGraph();
     await mic.open({
       echoCancellation: false,
@@ -387,7 +394,7 @@ async function startMic() {
     micBtn.classList.add("on");
     micBtn.textContent = "🎙️";
     micLabel.textContent = "MIC AKTIF • Silakan berbicara";
-    showMessage("<b>MIKROFON AKTIF" + (bluetoothMode ? " • MODE BLUETOOTH" : "") + "</b><br>Audio diproses dan diarahkan ke output perangkat. Jauhkan HP dari speaker biar gak feedback.");
+    showMessage("<b>MIKROFON AKTIF" + (bluetoothMode ? " • MODE BLUETOOTH" : "") + "</b><br>Anti-feedback aktif. Jauhkan HP dari speaker biar gak storing.");
   } catch (error) {
     await stopMic(false);
     micLabel.textContent = "Gagal mengaktifkan mikrofon";
@@ -397,7 +404,6 @@ async function startMic() {
     micBtn.disabled = false;
   }
 }
-
 const eqDefinitions = [
   {id: "eq60", valueId: "eq60Value", index: 0},
   {id: "eq250", valueId: "eq250Value", index: 1},
@@ -405,15 +411,14 @@ const eqDefinitions = [
   {id: "eq4k", valueId: "eq4kValue", index: 3},
   {id: "eq12k", valueId: "eq12kValue", index: 4}
 ];
-
 const eqPresets = {
   flat:   {name: "Flat", values: [0, 0, 0, 0, 0]},
   bass:   {name: "Bass Boost", values: [6, 4, 0, -1, 1]},
   vocal:  {name: "Vocal Clear", values: [-2, -1, 3, 4, 2]},
   studio: {name: "Studio", values: [2, 1, -1, 2, 3]},
-  live:   {name: "Live", values: [3, 1, 2, 3, 1]}
+  live:   {name: "Live", values: [3, 1, 2, 3, 1]},
+  antistoring: {name: "Anti Storing", values: [-2, 0, -4, -5, -2]}
 };
-
 function setEqValues(values, presetKey = null) {
   eqDefinitions.forEach((band, i) => {
     const slider = $(band.id);
@@ -428,7 +433,6 @@ function setEqValues(values, presetKey = null) {
   const preset = presetKey ? eqPresets[presetKey] : null;
   $("eqPresetName").textContent = preset ? preset.name : "Custom";
 }
-
 eqDefinitions.forEach((band, i) => {
   $(band.id).addEventListener("input", event => {
     const value = Number(event.target.value);
@@ -438,7 +442,6 @@ eqDefinitions.forEach((band, i) => {
     $("eqPresetName").textContent = "Custom";
   });
 });
-
 document.querySelectorAll(".preset-btn").forEach(button => {
   button.addEventListener("click", () => {
     const key = button.dataset.preset;
@@ -446,29 +449,24 @@ document.querySelectorAll(".preset-btn").forEach(button => {
     showMessage("<b>EQ " + eqPresets[key].name.toUpperCase() + "</b><br>Pengaturan equalizer 5-band diterapkan.");
   });
 });
-
 micBtn.addEventListener("click", () => {
   if (isOn) stopMic();
   else startMic();
 });
-
 $("stopBtn").addEventListener("click", () => stopMic());
-
 $("volume").addEventListener("input", event => {
   const value = Number(event.target.value);
   $("volumeValue").textContent = Math.round(value * 100) + "%";
   if (outputGain) outputGain.gain.rampTo(value, 0.06);
 });
-
 $("sensitivity").addEventListener("input", event => {
   const value = Number(event.target.value);
   $("sensitivityValue").textContent = Math.round(value * 100) + "%";
   if (inputGain) inputGain.gain.rampTo(value, 0.06);
 });
-
 window.addEventListener("pagehide", () => {
   if (mic) { try { mic.close(); } catch (_) {} }
-  [...voiceToneFilters, ...eqBands, inputGain, pitch, distortion, filter, delay, compressor, outputGain, limiter, analyser].forEach(node => {
+  [...voiceToneFilters, ...eqBands, inputGain, pitch, gate, highpass, distortion, filter, delay, compressor, outputGain, limiter, analyser].forEach(node => {
     if (node) { try { node.dispose(); } catch (_) {} }
   });
   if (testSynth) { try { testSynth.dispose(); } catch (_) {} }
